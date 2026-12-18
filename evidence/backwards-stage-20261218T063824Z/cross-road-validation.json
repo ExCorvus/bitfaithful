@@ -1,0 +1,152 @@
+{
+  "roads": {
+    "cpu": {
+      "q01": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q02": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q03": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q04": {
+        "passed": true,
+        "returncode": 1,
+        "failed_checks": []
+      },
+      "q05": {
+        "passed": true,
+        "returncode": 1,
+        "failed_checks": []
+      },
+      "q06": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      }
+    },
+    "rocm": {
+      "q01": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q02": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q03": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q04": {
+        "passed": true,
+        "returncode": 1,
+        "failed_checks": []
+      },
+      "q05": {
+        "passed": true,
+        "returncode": 1,
+        "failed_checks": []
+      },
+      "q06": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      }
+    },
+    "dml": {
+      "q01": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q02": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      },
+      "q03": {
+        "passed": false,
+        "returncode": 4,
+        "failed_checks": [
+          "holdout_bits_bit_identical"
+        ]
+      },
+      "q04": {
+        "passed": true,
+        "returncode": 1,
+        "failed_checks": []
+      },
+      "q05": {
+        "passed": true,
+        "returncode": 1,
+        "failed_checks": []
+      },
+      "q06": {
+        "passed": true,
+        "returncode": 0,
+        "failed_checks": []
+      }
+    }
+  },
+  "questions": {
+    "q01": {
+      "byte_identical_questions": true,
+      "byte_identical_expectations": true,
+      "question_sha256": "d2f7775e590429edfaae6398167098f6e378bfe28ce6140c701490c9326717b3",
+      "expected_sha256": "5857614711255e80c47b927e9e7224c992b64d23b176985c734f353140b4afbd"
+    },
+    "q02": {
+      "byte_identical_questions": true,
+      "byte_identical_expectations": true,
+      "question_sha256": "0bffca7960cb256b8e951d89691a49885fa8ba11d0ee28241c9cd7e7528468ea",
+      "expected_sha256": "f76a19e234063421ec660110360caac1e22a9ea33e67063afc641346a6a17b70"
+    },
+    "q03": {
+      "byte_identical_questions": true,
+      "byte_identical_expectations": true,
+      "question_sha256": "a9a4480d09f21cd31c5dda2bc888b6c79560ae483eb2e7d8c1dc6c781b704c01",
+      "expected_sha256": "0472c973cb4e04f07eb1081e2adf5fa121a765d7423d84f5f597b464985db3b4"
+    },
+    "q04": {
+      "byte_identical_questions": true,
+      "byte_identical_expectations": true,
+      "question_sha256": "33dadd95dd55178e90c13f10d37c69cc02e79394a6a24b549c13309ee4c43d84",
+      "expected_sha256": "b4cdb479d528a45fe3d7b04f82f5ad0ed7740c06b8dbd7e4fb49c72d9cd42beb"
+    },
+    "q05": {
+      "byte_identical_questions": true,
+      "byte_identical_expectations": true,
+      "question_sha256": "947b618cadfdc7b1ee733b81a44425947411ce4ccb1d7a9229fedcdd31f109db",
+      "expected_sha256": "baf0963aa597835c2dc1522b68f4a5db46616dc880389588704cbb4d0c6267dd"
+    },
+    "q06": {
+      "byte_identical_questions": true,
+      "byte_identical_expectations": true,
+      "question_sha256": "1f01d2981f0436516305d8c7ed9cbb8a8ca1406a13621b20835a5830b80c3877",
+      "expected_sha256": "06d186a57457981b327d91a67cd643b640b122f65e3f806cfb0a7c5a181fef5d"
+    }
+  },
+  "assertions": {
+    "dml_q03_only_numerical_check_fails": true,
+    "dml_q03_contract_checks_pass": true,
+    "dml_q03_exact_holdout_difference": {
+      "index": 1,
+      "road": "0x00000001",
+      "definition": "0x00000003",
+      "fitting_pipelines": 3,
+      "placement_clean": true
+    }
+  },
+  "all_assertions_passed": true
+}

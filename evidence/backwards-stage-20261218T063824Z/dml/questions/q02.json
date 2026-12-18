@@ -1,0 +1,208 @@
+{
+  "name": "q02",
+  "kind": "u32",
+  "steps": 2,
+  "examples": [
+    {
+      "inputs": [
+        "0x00000000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "output": "0x00000000"
+    },
+    {
+      "inputs": [
+        "0xffffffff",
+        "0x12345678",
+        "0x90abcdef"
+      ],
+      "output": "0xffffff12"
+    },
+    {
+      "inputs": [
+        "0x80000000",
+        "0x7fffffff",
+        "0x00000003"
+      ],
+      "output": "0x00000000"
+    },
+    {
+      "inputs": [
+        "0x01234567",
+        "0x89abcdef",
+        "0x00000001"
+      ],
+      "output": "0x67012345"
+    },
+    {
+      "inputs": [
+        "0xffffffff",
+        "0x00000000",
+        "0xffffffff"
+      ],
+      "output": "0xffffff00"
+    },
+    {
+      "inputs": [
+        "0x50b1fcdb",
+        "0x1e4d4b03",
+        "0x1e16bbb8"
+      ],
+      "output": "0x1e074b23"
+    },
+    {
+      "inputs": [
+        "0x961ee198",
+        "0x95c7cea6",
+        "0xef767d8f"
+      ],
+      "output": "0x1ee198fd"
+    },
+    {
+      "inputs": [
+        "0x9dfadb4d",
+        "0x610569cb",
+        "0x335a37d4"
+      ],
+      "output": "0x23006dd9"
+    },
+    {
+      "inputs": [
+        "0x2a337460",
+        "0x84b75059",
+        "0x460f99b3"
+      ],
+      "output": "0x33746044"
+    },
+    {
+      "inputs": [
+        "0xe04c29de",
+        "0xfd039f84",
+        "0xd16adaa0"
+      ],
+      "output": "0xf122dba4"
+    },
+    {
+      "inputs": [
+        "0xf4f14001",
+        "0xb97bd351",
+        "0xfd6ca6ae"
+      ],
+      "output": "0x4001b97d"
+    },
+    {
+      "inputs": [
+        "0x2ff7ec7c",
+        "0x9c49fd0d",
+        "0x7d24f62e"
+      ],
+      "output": "0xec7c5c41"
+    },
+    {
+      "inputs": [
+        "0x5db43472",
+        "0x72cbd1b1",
+        "0x9adc2432"
+      ],
+      "output": "0x3472d2c8"
+    },
+    {
+      "inputs": [
+        "0xcbd9848e",
+        "0x806e6304",
+        "0xd34cca1a"
+      ],
+      "output": "0x848e904c"
+    },
+    {
+      "inputs": [
+        "0x07b0456b",
+        "0xcd9f96b0",
+        "0xa8b3e9b1"
+      ],
+      "output": "0x6bad93ac"
+    },
+    {
+      "inputs": [
+        "0xa1c45436",
+        "0x3265e456",
+        "0x9b86df07"
+      ],
+      "output": "0xc454363a"
+    },
+    {
+      "inputs": [
+        "0x244a38d5",
+        "0x5e40fb2e",
+        "0x67c1abad"
+      ],
+      "output": "0xd547c1bb"
+    }
+  ],
+  "questions": [
+    {
+      "inputs": [
+        "0xdeadbeef",
+        "0x12345678",
+        "0x00000002"
+      ]
+    },
+    {
+      "inputs": [
+        "0x00000000",
+        "0xffffffff",
+        "0x00000003"
+      ]
+    },
+    {
+      "inputs": [
+        "0x80000001",
+        "0x7ffffffe",
+        "0x00000001"
+      ]
+    },
+    {
+      "inputs": [
+        "0x706b3bd8",
+        "0x03fcdb9a",
+        "0xacf868e1"
+      ]
+    },
+    {
+      "inputs": [
+        "0x1e92bf78",
+        "0x6a5f38e5",
+        "0x7a9035d7"
+      ]
+    },
+    {
+      "inputs": [
+        "0x8a170148",
+        "0x33aef94d",
+        "0x19ab06d5"
+      ]
+    },
+    {
+      "inputs": [
+        "0xdf791567",
+        "0x72a5d3e3",
+        "0x5d2e7dcf"
+      ]
+    },
+    {
+      "inputs": [
+        "0x7abf3601",
+        "0x9d360941",
+        "0x7d8a0c67"
+      ]
+    },
+    {
+      "inputs": [
+        "0x37df2fc8",
+        "0x4f214026",
+        "0x78bf5ccb"
+      ]
+    }
+  ]
+}

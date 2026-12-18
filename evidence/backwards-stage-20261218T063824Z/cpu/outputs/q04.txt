@@ -1,0 +1,104 @@
+{
+  "name": "q04",
+  "status": "ambiguous",
+  "road": "cpu",
+  "device": "the processor",
+  "kind": "f32",
+  "steps": 1,
+  "example_count": 3,
+  "question_count": 3,
+  "candidates_tested": 3,
+  "fitting_count": 3,
+  "unique_answer_sets": 3,
+  "placement_clean": null,
+  "judge": {
+    "agrees_with_definition": true,
+    "fitting_by_definition": [
+      "max3_f32(x0, x1, x2)",
+      "med3_f32(x0, x1, x2)",
+      "min3_f32(x0, x1, x2)"
+    ],
+    "fit_by_road_only": [],
+    "fit_by_definition_only": []
+  },
+  "fitting": [
+    {
+      "expression": "min3_f32(x0, x1, x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "min3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      },
+      "answers": [
+        "0x3f800000",
+        "0x3f800000",
+        "0x80000000"
+      ],
+      "definition_answers": [
+        "0x3f800000",
+        "0x3f800000",
+        "0x80000000"
+      ],
+      "judge": "bit-identical"
+    },
+    {
+      "expression": "max3_f32(x0, x1, x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "max3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      },
+      "answers": [
+        "0x40400000",
+        "0x40400000",
+        "0x00000000"
+      ],
+      "definition_answers": [
+        "0x40400000",
+        "0x40400000",
+        "0x00000000"
+      ],
+      "judge": "bit-identical"
+    },
+    {
+      "expression": "med3_f32(x0, x1, x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "med3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      },
+      "answers": [
+        "0x40000000",
+        "0x40000000",
+        "0x00000000"
+      ],
+      "definition_answers": [
+        "0x40000000",
+        "0x40000000",
+        "0x00000000"
+      ],
+      "judge": "bit-identical"
+    }
+  ]
+}

@@ -11,7 +11,9 @@ Run with the Python for the desired road::
     python -B tests/open_questions.py --road dml --out C:/path/to/new-result-folder
 
 The output folder must not exist. Questions, raw answers, expectations, and checks are preserved in separate
-subfolders. The process ends 0 only when every expectation holds; wrong bits or an unjustified unique answer end 1.
+subfolders. The suite checks the current judge contract, including exit 4, definition answers, fit-set agreement,
+and per-pipeline verdicts. A correct exit 4 does NOT make wrong road bits pass: independent numerical checks remain
+required. The process ends 0 only when every contract and numerical expectation holds; otherwise it ends 1.
 """
 import argparse
 import json
@@ -151,44 +153,97 @@ def run_command(question_path, road, card_name):
 
 
 def placement_ok(data, road):
+    if not isinstance(data, dict) or "placement_clean" not in data:
+        return False
     expected = None if road == "cpu" else True
-    return isinstance(data, dict) and data.get("placement_clean") is expected
+    return data["placement_clean"] is expected
 
 
-def check_positive(data, rc, expected, road):
+def judge_block(data):
+    if not isinstance(data, dict) or not isinstance(data.get("judge"), dict):
+        return {}
+    return data["judge"]
+
+
+def expected_exit(data, mode):
+    """The current ask contract: placement 2, definition mismatch 4, then the mode's 0 or 1."""
+    judge = judge_block(data)
+    if not isinstance(judge.get("agrees_with_definition"), bool):
+        return None
+    if data.get("placement_clean") is False:
+        return 2
+    if judge["agrees_with_definition"] is False:
+        return 4
+    return 0 if mode == "positive" else 1
+
+
+def common_judge_checks(data, rc, mode):
+    """Check the new judge contract without turning a numerical mismatch into a pass."""
+    judge = judge_block(data)
+    entries = data.get("fitting", []) if isinstance(data, dict) else []
+    verdicts_match = True
+    for entry in entries:
+        answers = entry.get("answers")
+        definition = entry.get("definition_answers")
+        verdict = entry.get("judge", "")
+        if not isinstance(definition, list):
+            verdicts_match = False
+            continue
+        same = answers == definition
+        if same != (verdict == "bit-identical"):
+            verdicts_match = False
+        if not same and not verdict.startswith("DIFFERS at holdout "):
+            verdicts_match = False
+    sets_clean = judge.get("fit_by_road_only") == [] and judge.get("fit_by_definition_only") == []
+    all_bits_match = all(entry.get("answers") == entry.get("definition_answers") for entry in entries)
+    expected_agreement = sets_clean and all_bits_match
+    return {
+        "judge_block_present": bool(judge) and isinstance(judge.get("agrees_with_definition"), bool),
+        "exit_matches_current_contract": rc == expected_exit(data, mode),
+        "per_pipeline_verdicts_match_bits": verdicts_match,
+        "judge_flag_matches_reported_evidence": judge.get("agrees_with_definition") is expected_agreement,
+    }
+
+
+def check_positive(data, expected, road):
     fitting = data.get("fitting", []) if isinstance(data, dict) else []
     hidden = [entry for entry in fitting if entry.get("expression") == expected["expression"]]
+    judge = judge_block(data)
     return {
-        "exit_0": rc == 0,
         "unique_status": isinstance(data, dict) and data.get("status") in ("unique-pipeline", "unique-answer"),
         "placement_as_expected": placement_ok(data, road),
         "one_answer_set": isinstance(data, dict) and data.get("unique_answer_sets") == 1,
         "hidden_pipeline_fits": len(hidden) == 1,
+        "hidden_pipeline_fits_definition": expected["expression"] in judge.get("fitting_by_definition", []),
         "holdout_bits_bit_identical": bool(hidden) and hidden[0].get("answers") == expected["answers"],
+        "definition_answers_match_independent": bool(hidden) and hidden[0].get("definition_answers") == expected["answers"],
     }
 
 
-def check_ambiguous(data, rc, expected, road):
+def check_ambiguous(data, expected, road):
     fitting = data.get("fitting", []) if isinstance(data, dict) else []
     actual_sets = {tuple(entry.get("answers", [])) for entry in fitting}
     expected_sets = {tuple(v) for v in expected["answer_sets"]}
     return {
-        "exit_1": rc == 1,
         "ambiguous_status": isinstance(data, dict) and data.get("status") == "ambiguous",
         "placement_as_expected": placement_ok(data, road),
         "all_three_operations_fit": isinstance(data, dict) and data.get("fitting_count") == 3,
+        "definition_fit_count_matches": len(judge_block(data).get("fitting_by_definition", [])) == 3,
         "different_holdout_answers": isinstance(data, dict) and data.get("unique_answer_sets", 0) > 1,
         "independent_answer_sets_match": actual_sets == expected_sets,
     }
 
 
-def check_no_fit(data, rc, road):
+def check_no_fit(data, road):
+    judge = judge_block(data)
     return {
-        "exit_1": rc == 1,
         "no_fit_status": isinstance(data, dict) and data.get("status") == "no-fit",
         "placement_as_expected": placement_ok(data, road),
         "zero_fitting_pipelines": isinstance(data, dict) and data.get("fitting_count") == 0,
         "zero_answer_sets": isinstance(data, dict) and data.get("unique_answer_sets") == 0,
+        "definition_also_has_no_fit": (judge.get("fitting_by_definition") == [] and
+                                       judge.get("fit_by_road_only") == [] and
+                                       judge.get("fit_by_definition_only") == []),
     }
 
 
@@ -245,11 +300,12 @@ def main():
         except json.JSONDecodeError:
             data = None
         if mode == "positive":
-            checks = check_positive(data, rc, expected, args.road)
+            checks = check_positive(data, expected, args.road)
         elif mode == "ambiguous":
-            checks = check_ambiguous(data, rc, expected, args.road)
+            checks = check_ambiguous(data, expected, args.road)
         else:
-            checks = check_no_fit(data, rc, args.road)
+            checks = check_no_fit(data, args.road)
+        checks.update(common_judge_checks(data, rc, mode))
         checks.update({
             "candidate_count": isinstance(data, dict) and data.get("candidates_tested") == candidate_count,
             "example_count": isinstance(data, dict) and data.get("example_count") == len(example_rows),

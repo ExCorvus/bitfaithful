@@ -1,0 +1,62 @@
+{
+  "name": "q01",
+  "status": "unique-pipeline",
+  "road": "rocm",
+  "device": "AMD Radeon RX 9070 XT",
+  "kind": "f32",
+  "steps": 1,
+  "example_count": 14,
+  "question_count": 9,
+  "candidates_tested": 3,
+  "fitting_count": 1,
+  "unique_answer_sets": 1,
+  "placement_clean": true,
+  "judge": {
+    "agrees_with_definition": true,
+    "fitting_by_definition": [
+      "med3_f32(x0, x1, x2)"
+    ],
+    "fit_by_road_only": [],
+    "fit_by_definition_only": []
+  },
+  "fitting": [
+    {
+      "expression": "med3_f32(x0, x1, x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "med3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      },
+      "answers": [
+        "0x00000001",
+        "0x00000002",
+        "0x00000000",
+        "0x40800000",
+        "0x7f800001",
+        "0x40000000",
+        "0x40325d19",
+        "0xc0c8c4a7",
+        "0x42623220"
+      ],
+      "definition_answers": [
+        "0x00000001",
+        "0x00000002",
+        "0x00000000",
+        "0x40800000",
+        "0x7f800001",
+        "0x40000000",
+        "0x40325d19",
+        "0xc0c8c4a7",
+        "0x42623220"
+      ],
+      "judge": "bit-identical"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+default road: rocm, card name: RX 9070 XT
+jobs run at priority below_normal on processors 0..31
+road dml: D:\Dokumente\ml-workbench\envs\dml\Scripts\python.exe (present)
+road rocm: D:\Dokumente\ml-rocm\venv\Scripts\python.exe (present)
+adapter: AMD Radeon RX 9070 XT (id 00000000:00016cfc)
+adapter: AMD Radeon(TM) Graphics (id 00000000:00019986)
+adapter: Microsoft Basic Render Driver (id 00000000:00019922)
+listed programs running: none (list has 0 name(s))
+card load before start: 3.2 percent on AMD Radeon RX 9070 XT (limit 25.0)
+workbench job running: no

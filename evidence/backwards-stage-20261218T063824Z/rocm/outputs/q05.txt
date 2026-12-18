@@ -1,0 +1,21 @@
+{
+  "name": "q05",
+  "status": "no-fit",
+  "road": "rocm",
+  "device": "AMD Radeon RX 9070 XT",
+  "kind": "u32",
+  "steps": 2,
+  "example_count": 1,
+  "question_count": 1,
+  "candidates_tested": 75,
+  "fitting_count": 0,
+  "unique_answer_sets": 0,
+  "placement_clean": true,
+  "judge": {
+    "agrees_with_definition": true,
+    "fitting_by_definition": [],
+    "fit_by_road_only": [],
+    "fit_by_definition_only": []
+  },
+  "fitting": []
+}

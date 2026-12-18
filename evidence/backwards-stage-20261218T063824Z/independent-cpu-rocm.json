@@ -1,0 +1,194 @@
+{
+  "method": "independent standard-library binary32 enumeration; no workbench imports or expectation files",
+  "question": "D:\\Dokumente\\bitfaithful\\evidence\\backwards-stage-20261218T063824Z\\dml\\questions\\q03.json",
+  "question_sha256": "a9a4480d09f21cd31c5dda2bc888b6c79560ae483eb2e7d8c1dc6c781b704c01",
+  "candidate_count": 27,
+  "example_count": 20,
+  "question_count": 10,
+  "independent_status": "unique-answer",
+  "independent_fitting_count": 3,
+  "independent_unique_answer_sets": 1,
+  "fitting": [
+    {
+      "expression": "max3_f32(x0, min3_f32(x0, x1, x2), x2)",
+      "answers": [
+        "0x00000002",
+        "0x00000003",
+        "0x40800000",
+        "0x3f800000",
+        "0x7f800001",
+        "0x80000000",
+        "0x40000000",
+        "0x42add62c",
+        "0x4098c055",
+        "0x426d58fa"
+      ]
+    },
+    {
+      "expression": "med3_f32(x0, max3_f32(x0, x1, x2), x2)",
+      "answers": [
+        "0x00000002",
+        "0x00000003",
+        "0x40800000",
+        "0x3f800000",
+        "0x7f800001",
+        "0x80000000",
+        "0x40000000",
+        "0x42add62c",
+        "0x4098c055",
+        "0x426d58fa"
+      ]
+    },
+    {
+      "expression": "max3_f32(x0, med3_f32(x0, x1, x2), x2)",
+      "answers": [
+        "0x00000002",
+        "0x00000003",
+        "0x40800000",
+        "0x3f800000",
+        "0x7f800001",
+        "0x80000000",
+        "0x40000000",
+        "0x42add62c",
+        "0x4098c055",
+        "0x426d58fa"
+      ]
+    }
+  ],
+  "holdout_1_traces": [
+    {
+      "inputs": [
+        "0x00000001",
+        "0x00000002",
+        "0x00000003"
+      ],
+      "first": "min3_f32",
+      "middle": "0x00000001",
+      "previous_answer_replaces_input": 1,
+      "second": "max3_f32",
+      "second_inputs": [
+        "0x00000001",
+        "0x00000001",
+        "0x00000003"
+      ],
+      "output": "0x00000003",
+      "expression": "max3_f32(x0, min3_f32(x0, x1, x2), x2)"
+    },
+    {
+      "inputs": [
+        "0x00000001",
+        "0x00000002",
+        "0x00000003"
+      ],
+      "first": "max3_f32",
+      "middle": "0x00000003",
+      "previous_answer_replaces_input": 1,
+      "second": "med3_f32",
+      "second_inputs": [
+        "0x00000001",
+        "0x00000003",
+        "0x00000003"
+      ],
+      "output": "0x00000003",
+      "expression": "med3_f32(x0, max3_f32(x0, x1, x2), x2)"
+    },
+    {
+      "inputs": [
+        "0x00000001",
+        "0x00000002",
+        "0x00000003"
+      ],
+      "first": "med3_f32",
+      "middle": "0x00000002",
+      "previous_answer_replaces_input": 1,
+      "second": "max3_f32",
+      "second_inputs": [
+        "0x00000001",
+        "0x00000002",
+        "0x00000003"
+      ],
+      "output": "0x00000003",
+      "expression": "max3_f32(x0, med3_f32(x0, x1, x2), x2)"
+    }
+  ],
+  "reference_self_tests": [
+    {
+      "name": "min subnormal order",
+      "actual": "0x00000001",
+      "expected": "0x00000001",
+      "passed": true
+    },
+    {
+      "name": "max subnormal order",
+      "actual": "0x00000003",
+      "expected": "0x00000003",
+      "passed": true
+    },
+    {
+      "name": "min signed zero",
+      "actual": "0x80000000",
+      "expected": "0x80000000",
+      "passed": true
+    },
+    {
+      "name": "max signed zero",
+      "actual": "0x00000000",
+      "expected": "0x00000000",
+      "passed": true
+    },
+    {
+      "name": "min NaN beside number",
+      "actual": "0x3f800000",
+      "expected": "0x3f800000",
+      "passed": true
+    },
+    {
+      "name": "max NaN beside number",
+      "actual": "0x3f800000",
+      "expected": "0x3f800000",
+      "passed": true
+    },
+    {
+      "name": "min two NaNs keeps second payload",
+      "actual": "0x7fa00000",
+      "expected": "0x7fa00000",
+      "passed": true
+    },
+    {
+      "name": "max two NaNs keeps second payload",
+      "actual": "0x7fa00000",
+      "expected": "0x7fa00000",
+      "passed": true
+    },
+    {
+      "name": "med NaN uses min3",
+      "actual": "0x40800000",
+      "expected": "0x40800000",
+      "passed": true
+    }
+  ],
+  "all_reference_self_tests_passed": true,
+  "roads": {
+    "cpu": {
+      "path": "D:/Dokumente/bitfaithful/evidence/backwards-stage-20261218T063824Z/cpu/outputs/q03.txt",
+      "sha256": "01ec43294d914724bac4b85d7efac30a78b390dc919313b68c56d139ead9a8f6",
+      "reported_status": "unique-answer",
+      "reported_fitting_count": 3,
+      "reported_unique_answer_sets": 1,
+      "reported_placement_clean": null,
+      "matches_independent": true,
+      "differences": []
+    },
+    "rocm": {
+      "path": "D:/Dokumente/bitfaithful/evidence/backwards-stage-20261218T063824Z/rocm/outputs/q03.txt",
+      "sha256": "6b597ca61fd363cb9e3f1b9ea30feda9790e37bf9549d1ea4baeab945d2142e5",
+      "reported_status": "unique-answer",
+      "reported_fitting_count": 3,
+      "reported_unique_answer_sets": 1,
+      "reported_placement_clean": true,
+      "matches_independent": true,
+      "differences": []
+    }
+  },
+  "all_roads_match_independent": true
+}

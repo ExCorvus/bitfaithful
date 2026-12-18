@@ -1,0 +1,19 @@
+{
+  "expression": "alignbyte(x0, bfi(x0, x1, x2), x2)",
+  "answers": [
+    "0xbeef1224",
+    "0x00000000",
+    "0x01000000",
+    "0xd88cf85b",
+    "0x92bf786a",
+    "0x4813ae07",
+    "0x79156752",
+    "0xbf36011d",
+    "0xdf2fc84f"
+  ],
+  "counts": {
+    "candidates_tested": 75,
+    "example_count": 17,
+    "question_count": 9
+  }
+}

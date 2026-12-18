@@ -1,0 +1,71 @@
+{
+  "name": "q02",
+  "status": "unique-pipeline",
+  "road": "cpu",
+  "device": "the processor",
+  "kind": "u32",
+  "steps": 2,
+  "example_count": 17,
+  "question_count": 9,
+  "candidates_tested": 75,
+  "fitting_count": 1,
+  "unique_answer_sets": 1,
+  "placement_clean": null,
+  "judge": {
+    "agrees_with_definition": true,
+    "fitting_by_definition": [
+      "alignbyte(x0, bfi(x0, x1, x2), x2)"
+    ],
+    "fit_by_road_only": [],
+    "fit_by_definition_only": []
+  },
+  "fitting": [
+    {
+      "expression": "alignbyte(x0, bfi(x0, x1, x2), x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "bfi",
+            "inputs": [
+              "mask",
+              "a",
+              "b"
+            ]
+          },
+          {
+            "op": "alignbyte",
+            "inputs": [
+              "hi",
+              "lo",
+              "shift"
+            ],
+            "previous_answer_replaces_input": 1
+          }
+        ]
+      },
+      "answers": [
+        "0xbeef1224",
+        "0x00000000",
+        "0x01000000",
+        "0xd88cf85b",
+        "0x92bf786a",
+        "0x4813ae07",
+        "0x79156752",
+        "0xbf36011d",
+        "0xdf2fc84f"
+      ],
+      "definition_answers": [
+        "0xbeef1224",
+        "0x00000000",
+        "0x01000000",
+        "0xd88cf85b",
+        "0x92bf786a",
+        "0x4813ae07",
+        "0x79156752",
+        "0xbf36011d",
+        "0xdf2fc84f"
+      ],
+      "judge": "bit-identical"
+    }
+  ]
+}

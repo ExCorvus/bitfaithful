@@ -1,0 +1,19 @@
+{
+  "expression": "med3_f32(x0, x1, x2)",
+  "answers": [
+    "0x00000001",
+    "0x00000002",
+    "0x00000000",
+    "0x40800000",
+    "0x7f800001",
+    "0x40000000",
+    "0x40325d19",
+    "0xc0c8c4a7",
+    "0x42623220"
+  ],
+  "counts": {
+    "candidates_tested": 3,
+    "example_count": 14,
+    "question_count": 9
+  }
+}

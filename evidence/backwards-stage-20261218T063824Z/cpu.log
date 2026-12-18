@@ -1,0 +1,7 @@
+q01 (inverse f32 median with special holdouts): PASS (exit 0) all checks passed
+q02 (composed u32 bit insert and byte align): PASS (exit 0) all checks passed
+q03 (composed f32 minimum and maximum): PASS (exit 0) all checks passed
+q04 (underdetermined f32 operation): PASS (exit 1) all checks passed
+q05 (impossible composed u32 examples): PASS (exit 1) all checks passed
+q06 (composed f16 operations with NaN payloads): PASS (exit 0) all checks passed
+summary: 6/6 passed; D:\Dokumente\bitfaithful\evidence\backwards-stage-20261218T063824Z\cpu\summary.json

@@ -78,6 +78,11 @@ separate `expected/` folder. Each expectation is written only after its command 
     python -B tests/open_questions.py --road rocm --out C:/path/to/new-folder
     python -B tests/open_questions.py --road dml --out C:/path/to/new-folder
 
+The suite now derives the expected exit from placement and the judge result (2, 4, then the mode's 0 or 1), and
+checks the judge block, definition answers, fit sets, and per-pipeline verdicts. Numerical checks remain mandatory:
+a correct exit 4 does not make wrong road bits pass. Fresh results, the exact q03 difference, and the independence
+limits are recorded in [BACKWARDS-LEARNING-FINDINGS.md](BACKWARDS-LEARNING-FINDINGS.md).
+
 An independent standard-library verifier and fresh CPU/DirectML evidence for q03 are preserved in
 [INDEPENDENT-Q03-VERIFICATION.md](INDEPENDENT-Q03-VERIFICATION.md). The check confirms three fitting pipelines
 (`unique-answer`, not `unique-pipeline`) and a DirectML-only holdout-bit mismatch with clean reported placement.
