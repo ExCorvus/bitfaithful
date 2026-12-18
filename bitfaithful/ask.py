@@ -240,7 +240,8 @@ def evaluate(pipeline, xs, step=None):
     return out
 
 
-def run_question(path, road, card_name, ops):
+def run_question(path, road, card_name, ops, one_line=False):
+    indent = None if one_line else 2
     q, kind, steps, group, examples, questions = load_question(path, ops)
     ins = group[0][1]
     arity = len(ins)
@@ -257,7 +258,7 @@ def run_question(path, road, card_name, ops):
         try:
             card = pick(road, card_name)
         except Refusal as e:
-            print(json.dumps({"status": "refused", "reason": str(e)}, indent=2))
+            print(json.dumps({"status": "refused", "reason": str(e)}, indent=indent))
             return 3
         device = card.device
         device_name = card.name.strip()
@@ -329,5 +330,5 @@ def run_question(path, road, card_name, ops):
     }
     if placement_reason:
         result["placement_reason"] = placement_reason
-    print(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=indent))
     return code

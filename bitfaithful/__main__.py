@@ -12,6 +12,7 @@ A road is reached through the Python that has its PyTorch: ROCm's for 'rocm', to
 """
 import argparse
 import datetime
+import json
 import os
 import sys
 
@@ -194,7 +195,10 @@ def cmd_run(args):
         try:
             card = pick(args.road, args.card_name)
         except Refusal as e:
-            print("REFUSED: %s" % e, file=sys.stderr)
+            if args.json:
+                print(json.dumps({"status": "refused", "reason": str(e)}))
+            else:
+                print("REFUSED: %s" % e, file=sys.stderr)
             return 3
         with card.step(args.op) as st:
             got = st.out(fn(*[card.put(torch.from_numpy(x)) for x in xs]))
@@ -206,6 +210,30 @@ def cmd_run(args):
 
     want = reference(args.op, xs)
     same = [bits(got[i], out_kind) == bits(want[i], out_kind) for i in range(n)]
+    code = 2 if on_card is False else (0 if all(same) else 1)
+    if args.json:
+        def hexed(v, kind):
+            return ("0x%04x" if kind == "f16" else "0x%08x") % bits(v, kind)
+        result = {
+            "status": "computed",
+            "operation": args.op,
+            "definition": WHAT[args.op],
+            "road": args.road,
+            "device": "the processor" if args.road == "cpu" else card.name.strip(),
+            "placement_clean": on_card,
+            "cases": [{
+                "inputs": {name: hexed(x[i], kind) for x, (name, kind) in zip(xs, ins)},
+                "answer": hexed(got[i], out_kind),
+                "definition_answer": hexed(want[i], out_kind),
+                "agrees_with_definition": bool(same[i]),
+            } for i in range(n)],
+            "agreeing_cases": int(sum(same)),
+            "case_count": n,
+        }
+        if on_card is False:
+            result["placement_reason"] = card.steps[-1].why()
+        print(json.dumps(result))
+        return code
     print("%s: %s" % (args.op, WHAT[args.op]))
     print("computed on: %s" % where)
     for i in range(n):
@@ -218,15 +246,13 @@ def cmd_run(args):
         else:
             print("   %-10s DIFFERS: AMD's definition gives %s" % ("judge", show(want[i], out_kind)))
     print("%d of %d answers bit-identical with AMD's definition" % (sum(same), n))
-    if on_card is False:
-        return 2
-    return 0 if all(same) else 1
+    return code
 
 
 def cmd_ask(args):
     from . import ask
     try:
-        return ask.run_question(args.question, args.road, args.card_name, OPS)
+        return ask.run_question(args.question, args.road, args.card_name, OPS, one_line=args.json)
     except ask.Usage as e:
         raise Usage(str(e))
 
@@ -258,10 +284,12 @@ def main(argv=None):
     r.add_argument("values", nargs="+", help="one value or comma list per input; see 'ops'")
     r.add_argument("--road", required=True, choices=["rocm", "dml", "cpu"])
     r.add_argument("--card-name", default="RX 9070 XT")
+    r.add_argument("--json", action="store_true", help="print one JSON line instead of the text report")
     a = sub.add_parser("ask", help="infer a one- or two-operation pipeline from bit examples")
     a.add_argument("question", help="JSON file with examples and unseen inputs; no operation name or expected answers")
     a.add_argument("--road", required=True, choices=["rocm", "dml", "cpu"])
     a.add_argument("--card-name", default="RX 9070 XT")
+    a.add_argument("--json", action="store_true", help="print the JSON answer on one line")
     c = sub.add_parser("check", help="the whole judge into a result folder")
     c.add_argument("--road", required=True, choices=["rocm", "dml"])
     c.add_argument("--out")
