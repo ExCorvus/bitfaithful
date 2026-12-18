@@ -1,0 +1,36 @@
+# process: pid 36852, priority normal, processors 0..31 (32), as this process read them from Windows
+# road: A (ROCm)
+# device: AMD Radeon RX 9070 XT  [cuda:1, index 1 of: AMD Radeon(TM) Graphics | AMD Radeon RX 9070 XT]
+# versions: torch 2.15.0+rocm10.2.0, hip 7.17.26434, python 3.12.10
+operation,class,bit_identical,nan_other_payload,total
+min3_f32,zero,488,0,488
+min3_f32,subnormal,91747,0,91747
+min3_f32,normal,37647,0,37647
+min3_f32,infinity,728,0,728
+min3_f32,NaN,183214,0,183214
+max3_f32,zero,488,0,488
+max3_f32,subnormal,91747,0,91747
+max3_f32,normal,37647,0,37647
+max3_f32,infinity,728,0,728
+max3_f32,NaN,183214,0,183214
+med3_f32,zero,488,0,488
+med3_f32,subnormal,91747,0,91747
+med3_f32,normal,37647,0,37647
+med3_f32,infinity,728,0,728
+med3_f32,NaN,183214,0,183214
+min3_u32,all,301728,0,301728
+max3_u32,all,301728,0,301728
+med3_u32,all,301728,0,301728
+bfi,all,301728,0,301728
+alignbyte,all,301152,0,301152
+cndmask,all,309216,0,309216
+pk_min_f16,zero,194,0,194
+pk_min_f16,subnormal,186985,0,186985
+pk_min_f16,normal,150337,0,150337
+pk_min_f16,infinity,191,0,191
+pk_min_f16,NaN,262869,0,262869
+pk_max_f16,zero,194,0,194
+pk_max_f16,subnormal,186985,0,186985
+pk_max_f16,normal,150337,0,150337
+pk_max_f16,infinity,191,0,191
+pk_max_f16,NaN,262869,0,262869

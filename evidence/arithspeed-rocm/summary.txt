@@ -1,0 +1,41 @@
+Speed: her arithmetic steps against PyTorch's own way
+status: OK
+written: 2026-12-18T03:32:03
+process: pid 43796, priority below_normal, processors 0..31 (32), as this process read them from Windows
+road: A (ROCm)
+device: AMD Radeon RX 9070 XT  [cuda:1, index 1 of: AMD Radeon(TM) Graphics | AMD Radeon RX 9070 XT]
+versions: torch 2.15.0+rocm10.2.0, hip 7.17.26434, python 3.12.10
+inputs: sizes 1048576, 16777216 numbers per input, seed 11; floats = normal * 4, words = every 32-bit pattern
+marks: none
+
+1048576 numbers:
+   smallest of two (fmin)                   PyTorch 0.000010 s, hers 0.000074 s; her steps take 7.74 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   largest of two (fmax)                    PyTorch 0.000011 s, hers 0.000073 s; her steps take 6.48 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   smallest of three (min3 f32)             PyTorch 0.000021 s, hers 0.000148 s; her steps take 7.19 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   largest of three (max3 f32)              PyTorch 0.000020 s, hers 0.000150 s; her steps take 7.36 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   middle of three (med3 f32)               PyTorch 0.004742 s, hers 0.000394 s; her steps take 0.08 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   clamp to -0.5..0.5 (med3 f32)            PyTorch 0.000007 s, hers 0.000380 s; her steps take 54.93 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   unsigned smallest of three (min3 u32)    PyTorch 0.000157 s, hers 0.000062 s; her steps take 0.40 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   unsigned middle of three (med3 u32)      PyTorch 0.013009 s, hers 0.000203 s; her steps take 0.02 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   shift left by a varying amount           PyTorch 0.000013 s, hers 0.000160 s; her steps take 12.09 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   logical shift right by a varying amount  PyTorch 0.000109 s, hers 0.001116 s; her steps take 10.25 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   byte align (alignbyte)                   PyTorch 0.000154 s, hers 0.001404 s; her steps take 9.14 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   lane choice by mask (cndmask)            PyTorch 0.000048 s, hers 0.001200 s; her steps take 25.27 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   smallest of half pairs (pk_min f16)      PyTorch 0.000007 s, hers 0.000061 s; her steps take 8.42 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+   largest of half pairs (pk_max f16)       PyTorch 0.000007 s, hers 0.000065 s; her steps take 9.14 times PyTorch's time; right (as the processor): PyTorch 1048576, hers 1048576 of 1048576
+16777216 numbers:
+   smallest of two (fmin)                   PyTorch 0.000363 s, hers 0.002962 s; her steps take 8.16 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   largest of two (fmax)                    PyTorch 0.000365 s, hers 0.002941 s; her steps take 8.06 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   smallest of three (min3 f32)             PyTorch 0.000706 s, hers 0.005833 s; her steps take 8.26 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   largest of three (max3 f32)              PyTorch 0.000690 s, hers 0.005798 s; her steps take 8.40 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   middle of three (med3 f32)               PyTorch 0.076052 s, hers 0.015575 s; her steps take 0.20 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   clamp to -0.5..0.5 (med3 f32)            PyTorch 0.000227 s, hers 0.016253 s; her steps take 71.65 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   unsigned smallest of three (min3 u32)    PyTorch 0.006213 s, hers 0.002113 s; her steps take 0.34 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   unsigned middle of three (med3 u32)      PyTorch 0.214944 s, hers 0.004185 s; her steps take 0.02 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   shift left by a varying amount           PyTorch 0.000356 s, hers 0.006759 s; her steps take 19.00 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   logical shift right by a varying amount  PyTorch 0.004022 s, hers 0.045195 s; her steps take 11.24 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   byte align (alignbyte)                   PyTorch 0.006062 s, hers 0.052393 s; her steps take 8.64 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   lane choice by mask (cndmask)            PyTorch 0.001809 s, hers 0.046289 s; her steps take 25.59 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   smallest of half pairs (pk_min f16)      PyTorch 0.000174 s, hers 0.001486 s; her steps take 8.52 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+   largest of half pairs (pk_max f16)       PyTorch 0.000174 s, hers 0.001487 s; her steps take 8.53 times PyTorch's time; right (as the processor): PyTorch 16777216, hers 16777216 of 16777216
+placement: 56 of 56 steps ran on the card

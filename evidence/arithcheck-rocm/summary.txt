@@ -1,0 +1,26 @@
+Arithmetic check (her eleven operations on the card against AMD's definitions)
+status: OK
+written: 2026-12-18T03:30:52
+process: pid 36852, priority normal, processors 0..31 (32), as this process read them from Windows
+road: A (ROCm)
+device: AMD Radeon RX 9070 XT  [cuda:1, index 1 of: AMD Radeon(TM) Graphics | AMD Radeon RX 9070 XT]
+versions: torch 2.15.0+rocm10.2.0, hip 7.17.26434, python 3.12.10
+marks: none
+
+float32 three values: 313824 cases (13824 special triples)
+   min3_f32    bit-identical 313824 of 313824   (zero 488/488, subnormal 91747/91747, normal 37647/37647, infinity 728/728, NaN 183214/183214)
+   max3_f32    bit-identical 313824 of 313824   (zero 488/488, subnormal 91747/91747, normal 37647/37647, infinity 728/728, NaN 183214/183214)
+   med3_f32    bit-identical 313824 of 313824   (zero 488/488, subnormal 91747/91747, normal 37647/37647, infinity 728/728, NaN 183214/183214)
+32-bit words, three values: 301728 cases
+   min3_u32    bit-identical 301728 of 301728   (all 301728/301728)
+   max3_u32    bit-identical 301728 of 301728   (all 301728/301728)
+   med3_u32    bit-identical 301728 of 301728   (all 301728/301728)
+   bfi         bit-identical 301728 of 301728   (all 301728/301728)
+alignbyte: 301152 cases
+   alignbyte   bit-identical 301152 of 301152   (all 301152/301152)
+cndmask: 309216 cases
+   cndmask     bit-identical 309216 of 309216   (all 309216/309216)
+float16 pairs: 600576 halves
+   pk_min_f16  bit-identical 600576 of 600576   (zero 194/194, subnormal 186985/186985, normal 150337/150337, infinity 191/191, NaN 262869/262869)
+   pk_max_f16  bit-identical 600576 of 600576   (zero 194/194, subnormal 186985/186985, normal 150337/150337, infinity 191/191, NaN 262869/262869)
+placement: 11 of 11 steps ran on the card
