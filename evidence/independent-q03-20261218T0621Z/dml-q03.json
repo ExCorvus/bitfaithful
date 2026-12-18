@@ -1,0 +1,124 @@
+{
+  "name": "q03",
+  "status": "unique-answer",
+  "road": "dml",
+  "device": "AMD Radeon RX 9070 XT",
+  "kind": "f32",
+  "steps": 2,
+  "example_count": 20,
+  "question_count": 10,
+  "candidates_tested": 27,
+  "fitting_count": 3,
+  "unique_answer_sets": 1,
+  "placement_clean": true,
+  "fitting": [
+    {
+      "expression": "max3_f32(x0, min3_f32(x0, x1, x2), x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "min3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "op": "max3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ],
+            "previous_answer_replaces_input": 1
+          }
+        ]
+      },
+      "answers": [
+        "0x00000002",
+        "0x00000001",
+        "0x40800000",
+        "0x3f800000",
+        "0x7f800001",
+        "0x80000000",
+        "0x40000000",
+        "0x42add62c",
+        "0x4098c055",
+        "0x426d58fa"
+      ]
+    },
+    {
+      "expression": "med3_f32(x0, max3_f32(x0, x1, x2), x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "max3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "op": "med3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ],
+            "previous_answer_replaces_input": 1
+          }
+        ]
+      },
+      "answers": [
+        "0x00000002",
+        "0x00000001",
+        "0x40800000",
+        "0x3f800000",
+        "0x7f800001",
+        "0x80000000",
+        "0x40000000",
+        "0x42add62c",
+        "0x4098c055",
+        "0x426d58fa"
+      ]
+    },
+    {
+      "expression": "max3_f32(x0, med3_f32(x0, x1, x2), x2)",
+      "pipeline": {
+        "steps": [
+          {
+            "op": "med3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "op": "max3_f32",
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ],
+            "previous_answer_replaces_input": 1
+          }
+        ]
+      },
+      "answers": [
+        "0x00000002",
+        "0x00000001",
+        "0x40800000",
+        "0x3f800000",
+        "0x7f800001",
+        "0x80000000",
+        "0x40000000",
+        "0x42add62c",
+        "0x4098c055",
+        "0x426d58fa"
+      ]
+    }
+  ]
+}

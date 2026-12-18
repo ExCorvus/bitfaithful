@@ -3,11 +3,12 @@
     python -m bitfaithful roads                          which roads and cards this Python can reach
     python -m bitfaithful ops                            the eleven operations and what they take
     python -m bitfaithful run OP VALUES... --road R      one operation on your own numbers, judged bit for bit
+    python -m bitfaithful ask QUESTION.json --road R     infer a one- or two-operation pipeline from bit examples
     python -m bitfaithful check --road R                 the whole judge (arithcheck) into a result folder
     python -m bitfaithful speed --road R                 the speed comparison (arithspeed) into a result folder
 
-A road is reached through the Python that has its PyTorch: ROCm's for 'rocm', torch-directml's for 'dml'. 'run' also
-takes '--road cpu' (the same steps on the processor).
+A road is reached through the Python that has its PyTorch: ROCm's for 'rocm', torch-directml's for 'dml'. 'run' and
+'ask' also take '--road cpu' (the same steps on the processor).
 """
 import argparse
 import datetime
@@ -222,6 +223,14 @@ def cmd_run(args):
     return 0 if all(same) else 1
 
 
+def cmd_ask(args):
+    from . import ask
+    try:
+        return ask.run_question(args.question, args.road, args.card_name, OPS)
+    except ask.Usage as e:
+        raise Usage(str(e))
+
+
 def cmd_measure(args, which):
     from . import common
     out = args.out or os.path.join("results", "%s-%s-%s" % (which, args.road, datetime.datetime.now().strftime("%Y-%m-%d_%H%M%S")))
@@ -249,6 +258,10 @@ def main(argv=None):
     r.add_argument("values", nargs="+", help="one value or comma list per input; see 'ops'")
     r.add_argument("--road", required=True, choices=["rocm", "dml", "cpu"])
     r.add_argument("--card-name", default="RX 9070 XT")
+    a = sub.add_parser("ask", help="infer a one- or two-operation pipeline from bit examples")
+    a.add_argument("question", help="JSON file with examples and unseen inputs; no operation name or expected answers")
+    a.add_argument("--road", required=True, choices=["rocm", "dml", "cpu"])
+    a.add_argument("--card-name", default="RX 9070 XT")
     c = sub.add_parser("check", help="the whole judge into a result folder")
     c.add_argument("--road", required=True, choices=["rocm", "dml"])
     c.add_argument("--out")
@@ -269,6 +282,8 @@ def main(argv=None):
             return cmd_roads(args)
         if args.cmd == "run":
             return cmd_run(args)
+        if args.cmd == "ask":
+            return cmd_ask(args)
         return cmd_measure(args, "arithcheck" if args.cmd == "check" else "arithspeed")
     except Usage as e:
         print("bitfaithful: %s" % e, file=sys.stderr)

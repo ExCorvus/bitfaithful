@@ -1,0 +1,2 @@
+cpu+rocm=0 (0 means every compared bit matches the independent enumeration)
+dml=1 (1 means the independent enumeration detected a bit mismatch)
