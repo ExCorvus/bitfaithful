@@ -33,14 +33,30 @@ Author: ExCorvus.
 - Road A: PyTorch on ROCm (`--road rocm`).
 - Road B: PyTorch on DirectML through torch-directml (`--road dml`).
 
-## Run
+## Command line
 
-From this folder, with a Python that has PyTorch for the road:
+From this folder, with the Python that has PyTorch for the road (ROCm's for `rocm`, torch-directml's for `dml`):
 
-    python -X utf8 -m bitfaithful.arithcheck --road rocm --out results/arithcheck-rocm
-    python -X utf8 -m bitfaithful.arithspeed --road dml --out results/arithspeed-dml
+    python -m bitfaithful roads                     which roads and cards this Python can reach
+    python -m bitfaithful ops                       the eleven operations and what each one takes
+    python -m bitfaithful run OP VALUES... --road R one operation on your own numbers, judged bit for bit
+    python -m bitfaithful check --road R            the whole judge, into a result folder
+    python -m bitfaithful speed --road R            the speed comparison, into a result folder
 
-`--card-name` picks the card (default `RX 9070 XT`; exactly one adapter must match).
+`run` takes one value per input, or a comma list (one case per place; a single value is used for every case).
+Decimal numbers can be written as numbers (`1.5`, `-0`, `inf`, `nan`, `1e-40`) or as their bits (`0x7fc00001`);
+words as whole numbers (`7`, `-1`, `0xffffffff`); a lane as `0` to `63`. `--road cpu` runs the same steps on the
+processor. Each answer is printed with its bits and the judge's verdict against AMD's definition. Example:
+
+    python -m bitfaithful run med3_f32 1,nan,-0 2,5,0x80000000 3,4,0 --road rocm
+
+`check` and `speed` write `summary.txt` and a CSV file into `results/` (or `--out`); `check --n` sets the sample
+size, `speed --quick` keeps to the smaller size. `--card-name` picks the card (default `RX 9070 XT`; exactly one
+adapter must match).
+
+Exit codes of `run`: 0 all right; 1 an answer differs from AMD's definition; 2 the step did not run cleanly on the
+card; 3 refused (no matching card); 64 wrong use. `check` and `speed` end with 0 when the measurement finished (what
+it found is in `summary.txt`, differences as marks), 2 when it failed, 3 when it was refused.
 
 ## What the runs showed (AMD Radeon RX 9070 XT, 2026-12-18; files in `evidence/`)
 

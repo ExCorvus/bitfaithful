@@ -174,7 +174,7 @@ def pick(road, card_name):
             import torch_directml
         except ImportError as e:
             raise Refusal("Road B: torch-directml is not installed in this environment (%s)" % e)
-        seen = [torch_directml.device_name(i) for i in range(torch_directml.device_count())]
+        seen = [torch_directml.device_name(i).strip(" \x00") for i in range(torch_directml.device_count())]
         make = torch_directml.device
     else:
         raise Refusal("unknown road %r" % road)
