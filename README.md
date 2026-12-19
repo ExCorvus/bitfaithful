@@ -1,4 +1,13 @@
+> **This is the real repository: [git.whibwhi.dev/ExCorvus/bitfaithful](https://git.whibwhi.dev/ExCorvus/bitfaithful).**
+> Every copy elsewhere, including the one on GitHub, is only a mirror of it. Issues and changes belong here.
+
 # bitfaithful
+
+**Original work by ExCorvus.** Using it requires visible credit, not a side note: see [NOTICE.md](NOTICE.md).
+
+> bitfaithful by ExCorvus - https://git.whibwhi.dev/ExCorvus/bitfaithful
+>
+> copysign-fxd by ExCorvus - https://git.whibwhi.dev/ExCorvus/copysign-fxd
 
 One meaning per operation, bit for bit, on every road.
 
@@ -12,9 +21,11 @@ Author: ExCorvus.
 
 ## What is here
 
-- `writer/` - ExCorvus's writer, its arithmetic piece: `xbox_arithmetic_fxd.hpp/.cpp` (with the text helpers it
-  uses, `fxd_text.hpp/.cpp`). It writes eleven of AMD's card instructions with DXIL's own operations. It is the
-  source the steps below follow. The files are unchanged copies.
+- `writer/` - from ExCorvus's writer fxd ([copysign-fxd](https://git.whibwhi.dev/ExCorvus/copysign-fxd), commit
+  `8d3ccae`), its arithmetic piece: `xbox_arithmetic_fxd.hpp/.cpp` (with the text helpers it uses,
+  `fxd_text.hpp/.cpp`), and copysign-fxd's own `NOTICE.md` and `LICENSE`. It writes eleven of AMD's card
+  instructions with DXIL's own operations. It is the source the steps below follow. The files are unchanged copies
+  of the published ones.
 - `bitfaithful/arithmetic.py` - the same eleven instructions written with the writer's same steps, in the same
   order, as tensor operations: smallest, largest and middle of three (decimal and unsigned whole numbers), the bit
   insert, the byte align, the lane choice by mask, and smallest and largest on pairs of half-precision numbers.
@@ -116,3 +127,10 @@ it found is in `summary.txt`, differences as marks), 2 when it failed, 3 when it
 
 Natural-language question understanding, operations beyond these one- and two-operation pipelines (matrix products,
 softmax, convolutions), and a third library.
+
+## Licence
+
+GNU General Public License, version 3 or (at your option) any later version, with one additional term under the
+licence's section 7(b): visible credit for ExCorvus in every work that uses bitfaithful. The term, the credit lines
+and the credits for what bitfaithful stands on are in [NOTICE.md](NOTICE.md); the licence text is in
+[LICENSE](LICENSE). The files in `writer/` are copysign-fxd's, under its own [NOTICE](writer/NOTICE.md).
